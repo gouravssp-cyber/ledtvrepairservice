@@ -83,6 +83,7 @@ echo json_encode([
         'webhook_secret' => ($secret !== '' && strpos($secret, 'PASTE_') !== 0) ? $secret : '',
     ],
     'site_url' => rtrim($B['site_url'], '/'),
+    'ga4_id' => (string) ($B['ga4_id'] ?? ''),
     'site_name' => $B['name'],
     'locale' => $B['locale'],
     'api_url' => $cfg['api_url'],

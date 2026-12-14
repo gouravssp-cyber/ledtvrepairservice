@@ -9,14 +9,14 @@ $schema  = $schema ?? [];
 $nav     = $nav ?? '';
 $navItems = [
     'services' => ['Services', '/services'],
+    'areas'    => ['Areas We Serve', '/service-areas'],
     'about'    => ['About', '/about'],
-    'gallery'  => ['Our Work', '/gallery'],
-    'areas'    => ['Service Areas', '/service-areas'],
+    'gallery'  => ['Gallery', '/gallery'],
     'blog'     => ['Blog', '/blog'],
     'contact'  => ['Contact', '/contact'],
 ];
 ?><!DOCTYPE html>
-<html lang="<?= e($B['language']) ?>" data-hours="<?= e(json_encode(['tz' => $B['timezone'], 'days' => $B['hours']['days'], 'open' => $B['hours']['open'], 'close' => $B['hours']['close']])) ?>">
+<html lang="<?= e($B['language']) ?>" data-hours="<?= e(json_encode(['tz' => $B['timezone'], 'days' => $B['hours']['days'], 'open' => $B['hours']['open'], 'close' => $B['hours']['close']])) ?>"<?= !empty($B['ga4_id']) ? ' data-ga4="' . e($B['ga4_id']) . '"' : '' ?>>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -116,7 +116,7 @@ $navItems = [
         <span class="grid h-10 w-10 place-items-center rounded-full bg-signal-50 text-signal"><?= icon('phone', 'h-[18px] w-[18px]') ?></span>
         <span class="leading-tight"><span class="block text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-400">Need help?</span><span class="block font-display text-[0.95rem] font-bold text-ink-950"><?= e($B['phone_display']) ?></span></span>
       </a>
-      <a href="/contact" class="btn btn-signal hidden !min-h-[44px] sm:inline-flex">Book a repair</a>
+      <a href="/contact" class="btn btn-signal hidden !min-h-[44px] sm:inline-flex">Book Your TV Repair</a>
       <button type="button" class="grid h-11 w-11 place-items-center rounded-full border border-ink-200 text-ink-950 lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
         <?= icon('menu', 'h-5 w-5') ?>
       </button>

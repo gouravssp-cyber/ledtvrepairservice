@@ -48,12 +48,14 @@ if ($fw = claim('warranty')) $footTrust[2] = ['shield', $fw['value'] . ' warrant
         <p class="mt-9 font-display text-[12px] font-bold uppercase tracking-[0.16em] text-white">Quick links</p>
         <ul class="mt-5 grid grid-cols-2 gap-x-6 gap-y-2.5 text-[0.9rem]">
           <li><a href="/" class="hover:text-white">Home</a></li>
-          <li><a href="/about" class="hover:text-white">About us</a></li>
-          <li><a href="/services" class="hover:text-white">All services</a></li>
-          <li><a href="/gallery" class="hover:text-white">Our work</a></li>
-          <li><a href="/service-areas" class="hover:text-white">Service areas</a></li>
-          <li><a href="/blog" class="hover:text-white">Blog</a></li>
+          <li><a href="/services" class="hover:text-white">Services</a></li>
+          <li><a href="/service-areas" class="hover:text-white">Service Areas</a></li>
+          <li><a href="/about" class="hover:text-white">About</a></li>
+          <li><a href="/gallery" class="hover:text-white">Gallery</a></li>
           <li><a href="/contact" class="hover:text-white">Contact</a></li>
+          <li><a href="/privacy-policy" class="hover:text-white">Privacy Policy</a></li>
+          <li><a href="/terms" class="hover:text-white">Terms</a></li>
+          <li><a href="/blog" class="hover:text-white">Blog</a></li>
         </ul>
       </div>
 

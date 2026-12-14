@@ -5,5 +5,5 @@ Disallow: /storage/
 Disallow: /config/
 Disallow: /includes/
 
-Sitemap: https://ledtvrepairservice.in/sitemap.xml
-Sitemap: https://ledtvrepairservice.in/blog-sitemap.xml
+Sitemap: https://www.ledtvrepairservice.in/sitemap.xml
+Sitemap: https://www.ledtvrepairservice.in/blog-sitemap.xml

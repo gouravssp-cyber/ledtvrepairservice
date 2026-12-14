@@ -24,8 +24,8 @@ $actions = $actions ?? true;
       <?php if (!empty($intro)): ?><p class="rise mt-6 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-300 sm:text-lg" style="--d:.14s"><?= e($intro) ?></p><?php endif; ?>
       <?php if ($actions): ?>
       <div class="rise mt-8 flex flex-wrap items-center gap-3" style="--d:.2s">
-        <a href="<?= e(tel_link()) ?>" class="btn btn-signal"><?= icon('phone') ?>Call <?= e($B['phone_display']) ?></a>
-        <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" class="btn btn-line-dark"><?= icon('whatsapp', 'h-[18px] w-[18px] text-[#1FAF5A]') ?>WhatsApp enquiry</a>
+        <a href="<?= e(tel_link()) ?>" class="btn btn-signal"><?= icon('phone') ?>Call Now</a>
+        <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" class="btn btn-line-dark"><?= icon('whatsapp', 'h-[18px] w-[18px] text-[#1FAF5A]') ?>WhatsApp Us</a>
       </div>
       <p class="rise mt-5 inline-flex items-center gap-2 text-sm text-ink-300" style="--d:.24s"><span class="led led-off" data-open-led aria-hidden="true"></span><span data-open-text data-open="Open now · " data-closed="Closed now · "></span><?= e($B['hours_display']) ?></p>
       <?php endif; ?>

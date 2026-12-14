@@ -8,7 +8,7 @@ $schema = [breadcrumb_schema($crumbs)];
 $updated = '10 December 2026';
 
 include INC . '/header.php';
-partial('page-hero', ['crumbs' => $crumbs, 'eyebrow' => 'Legal', 'title' => 'Privacy policy', 'intro' => 'Last updated: ' . $updated, 'actions' => false]);
+partial('page-hero', ['crumbs' => $crumbs, 'eyebrow' => 'Legal', 'title' => 'Privacy Policy', 'intro' => page_copy('/privacy-policy')['intro'] . ' Last updated: ' . $updated . '.', 'actions' => false]);
 ?>
 <section class="bg-white py-16 lg:py-20">
   <div class="wrap">

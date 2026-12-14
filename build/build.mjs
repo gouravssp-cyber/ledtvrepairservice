@@ -126,14 +126,16 @@ async function main() {
   log('blog function exported to api/ (key ' + (keys.api_key ? 'in api/_blog/keys.json, not committed' : 'NOT set') + '; on Vercel set BLOG_API_KEY)');
 
   // ---- 5. vercel.json ----
+  const siteHost = new URL(T.site_url).hostname;
+  const wwwHost = siteHost.startsWith('www.') ? siteHost : '';
   const csp = [
     "default-src 'self'",
     "img-src 'self' data: https:", // blog posts can include images from the panel or elsewhere
-    "script-src 'self'",
+    "script-src 'self'" + (T.ga4_id ? ' https://www.googletagmanager.com' : ''),
     "style-src 'self' 'unsafe-inline'",
     "font-src 'self'",
     'frame-src https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com',
-    "connect-src 'self'",
+    "connect-src 'self'" + (T.ga4_id ? ' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com' : ''),
     "form-action 'self' https://wa.me",
     "base-uri 'self'",
     "frame-ancestors 'self'",
@@ -144,6 +146,8 @@ async function main() {
     trailingSlash: false,
     functions: { 'api/blog.js': { maxDuration: 15 } },
     redirects: [
+      // Preferred domain is the www host from config/business.php: send the bare domain there (path and query kept).
+      ...(wwwHost ? [{ source: '/:path(.*)', has: [{ type: 'host', value: wwwHost.slice(4) }], destination: `https://${wwwHost}/:path`, permanent: true }] : []),
       { source: '/index\\.php', destination: '/', permanent: true },
       { source: '/index\\.html', destination: '/', permanent: true },
       { source: '/services/backlight-repair(\\.html)?', destination: '/services/tv-backlight-repair', permanent: true },

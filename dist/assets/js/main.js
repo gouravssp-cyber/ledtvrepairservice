@@ -216,6 +216,7 @@
       'TV brand: ' + val('brand'),
       'Problem: ' + val('problem')
     ];
+    if (val('area')) lines.push('Area: ' + val('area'));
     if (val('message')) lines.push('', val('message'));
     var url = 'https://wa.me/' + form.getAttribute('data-wa') + '?text=' + encodeURIComponent(lines.join('\n'));
     var win = window.open(url, '_blank', 'noopener');
@@ -230,7 +231,7 @@
   /* Prefill from the homepage quick-booking bar: ?brand=&problem=&area= (only known options are accepted). */
   function prefill(form) {
     var q = new URLSearchParams(window.location.search);
-    ['brand', 'problem'].forEach(function (n) {
+    ['brand', 'problem', 'area'].forEach(function (n) {
       var v = q.get(n), sel = form.elements[n];
       if (!v || !sel) return;
       for (var i = 0; i < sel.options.length; i++) {
@@ -238,7 +239,7 @@
       }
     });
     var area = (q.get('area') || '').replace(/[^\w\s.,()&-]/g, '').slice(0, 60);
-    if (area && form.elements.message && !form.elements.message.value) form.elements.message.value = 'Area: ' + area + '\n';
+    if (area && form.elements.area && !form.elements.area.value && form.elements.message && !form.elements.message.value) form.elements.message.value = 'Area: ' + area + '\n';
   }
 
   /* ---------- "Open now" badges, worked out in the browser in the shop's time zone ---------- */
@@ -297,7 +298,37 @@
     }
   }
 
+  /* ---------- Google Analytics 4: only when <html data-ga4="G-…"> is set (config/business.php ga4_id) ---------- */
+  function initAnalytics() {
+    var id = doc.getAttribute('data-ga4');
+    if (!id) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', id);
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    document.head.appendChild(s);
+    var track = function (name, url) { window.gtag('event', name, { link_url: url, page_path: location.pathname }); };
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var h = a.getAttribute('href') || '';
+      if (/^tel:/.test(h)) track('call_click', h);
+      else if (/wa\.me|whatsapp\.com/.test(h)) track('whatsapp_click', h);
+      else if (/google\.[a-z.]+\/maps|maps\.app\.goo\.gl|share\.google|maps\.google/.test(h)) track('directions_click', h);
+      else if (/^\/contact(?:[?#]|$)/.test(h)) track('booking_start', h);
+    });
+    document.addEventListener('submit', function (e) {
+      var f = e.target;
+      if (f.matches && f.matches('form[data-wa-form], form[action^="/contact"]')) track('booking_start', f.getAttribute('action') || '');
+    }, true);
+    // lead_submit is deliberately not tracked: a WhatsApp hand-off is not a confirmed enquiry.
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    initAnalytics();
     initOpenNow(); initHeader(); initMenu(); initAccordion(); initProcess(); initLightbox(); initForm(); initMotion();
   });
 })();

@@ -1,11 +1,15 @@
 <?php
 /**
  * Final call-to-action: rounded photo banner that overlaps the footer.
- * Vars: $heading (optional, trusted HTML), $text (optional), $bg (section colour above the banner)
+ * Vars: $heading (optional, trusted HTML), $text (optional), $bg (section colour above the banner),
+ *       $label / $href (primary button; default "Book Your TV Repair" -> /contact)
  */
-$heading = $heading ?? 'Having trouble with your <span class="text-sun">LED TV?</span>';
-$text = $text ?? 'Tell us the brand and what the screen is doing. We will explain the likely fault and arrange a technician visit at a time that suits you.';
+$heading = $heading ?? (isset($label) ? e($label) : 'Having trouble with your <span class="text-sun">LED TV?</span>');
+$text = $text ?? 'Share your TV brand, model, issue and locality with our team. Call or WhatsApp ' . $B['phone_display'] . '.';
 $bg = $bg ?? '#ffffff';
+$label = $label ?? 'Book Your TV Repair';
+$href = $href ?? '/contact';
+$external = str_starts_with($href, 'http');
 ?>
 <section class="relative" style="background:linear-gradient(to bottom, <?= e($bg) ?> 0 55%, #061127 55% 100%)" aria-labelledby="cta-heading">
   <div class="wrap">
@@ -20,8 +24,9 @@ $bg = $bg ?? '#ffffff';
           <h2 id="cta-heading" class="h-lg mt-4 max-w-xl !text-white"><?= $heading ?></h2>
           <p class="mt-5 max-w-lg text-[1.0625rem] leading-relaxed text-ink-200"><?= e($text) ?></p>
           <div class="mt-8 flex flex-wrap gap-3">
-            <a href="<?= e(tel_link()) ?>" class="btn btn-signal !min-h-[52px]"><?= icon('phone') ?>Book your repair</a>
-            <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" class="btn btn-line-dark !min-h-[52px]"><?= icon('whatsapp') ?>WhatsApp us</a>
+            <a href="<?= e($href) ?>" class="btn btn-signal !min-h-[52px]"<?= $external ? ' target="_blank" rel="noopener"' : '' ?>><?= icon($external ? 'whatsapp' : 'arrow') ?><?= e($label) ?></a>
+            <a href="<?= e(tel_link()) ?>" class="btn btn-line-dark !min-h-[52px]"><?= icon('phone') ?>Call Now</a>
+            <?php if (!$external): ?><a href="https://wa.me/<?= e($B['whatsapp']) ?>" target="_blank" rel="noopener" class="btn btn-line-dark !min-h-[52px]"><?= icon('whatsapp') ?>WhatsApp Us</a><?php endif; ?>
           </div>
         </div>
         <a href="<?= e(tel_link()) ?>" class="group hidden items-center gap-4 justify-self-end rounded-full border border-white/15 bg-white/[.06] py-2.5 pl-2.5 pr-6 backdrop-blur lg:flex">

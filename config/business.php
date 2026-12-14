@@ -13,10 +13,15 @@ return [
     'description' => 'Unique TV Repair is a local TV repair service in Gaur City offering doorstep repair for LED, LCD and Smart TVs across Gaur City, Noida Extension, Greater Noida West and nearby areas.',
 
     // Site
-    'site_url'    => 'https://ledtvrepairservice.in', // no trailing slash, https + non-www
+    'site_url'    => 'https://www.ledtvrepairservice.in', // no trailing slash; preferred https + www (per SEO spec, Dec 2026)
     'locale'      => 'en_IN',
     'language'    => 'en-IN',
     'timezone'    => 'Asia/Kolkata',
+
+    // Google Analytics 4 measurement ID (e.g. 'G-XXXXXXXXXX'). Empty = no analytics is loaded.
+    // Before setting it, update the privacy policy (it currently says no analytics is used).
+    // Events tracked: call_click, whatsapp_click, booking_start, directions_click.
+    'ga4_id'      => '',
 
     // Contact (E.164 without spaces for links, formatted for display)
     'phone'         => '+919259228214',

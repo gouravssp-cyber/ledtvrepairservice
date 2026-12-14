@@ -69,7 +69,7 @@ In Vercel → Project → Settings → Environment Variables add:
 - `BLOG_WEBHOOK_SECRET`: the webhook secret from the blog panel
 - `BLOG_API_URL`: only if the panel moves to a different address
 
-Redeploy after adding them. In the blog panel set this website's webhook URL to `https://ledtvrepairservice.in/blog-webhook`.
+Redeploy after adding them. In the blog panel set this website's webhook URL to `https://www.ledtvrepairservice.in/blog-webhook`.
 Blog pages are cached by Vercel for up to 5 minutes, so a new or edited post can take up to 5 minutes to appear.
 
 ### Domain

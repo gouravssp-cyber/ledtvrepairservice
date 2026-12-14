@@ -108,7 +108,7 @@ return [
         ],
     ],
     'tv-installation' => [
-        'name'     => 'TV Installation & Setup',
+        'name'     => 'TV Installation',
         'nav_name' => 'TV Installation',
         'icon'     => 'tool',
         'image'    => 'install',

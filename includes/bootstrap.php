@@ -18,6 +18,7 @@ $SERVICES = require ROOT . '/config/services.php';
 $AREAS    = require ROOT . '/config/areas.php';
 $IMAGES   = require ROOT . '/config/images.php';
 $SEO      = require ROOT . '/config/seo.php';
+$PAGES    = require ROOT . '/config/pages.php'; // approved page copy, keyed by path
 
 date_default_timezone_set($B['timezone']);
 
@@ -33,9 +34,11 @@ if (!headers_sent()) {
 function csp_header(array $img = [], array $frame = []): void
 {
     if (headers_sent()) return;
+    global $B;
+    $ga = !empty($B['ga4_id']);
     $img = implode(' ', array_unique(array_filter($img)));
     $frame = implode(' ', array_unique(array_merge(['https://www.google.com'], $frame)));
-    header("Content-Security-Policy: default-src 'self'; img-src 'self' data:" . ($img ? " $img" : '') . "; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src $frame; connect-src 'self'; form-action 'self' https://wa.me; base-uri 'self'; frame-ancestors 'self'");
+    header("Content-Security-Policy: default-src 'self'; img-src 'self' data:" . ($img ? " $img" : '') . "; script-src 'self'" . ($ga ? ' https://www.googletagmanager.com' : '') . "; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src $frame; connect-src 'self'" . ($ga ? ' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com' : '') . "; form-action 'self' https://wa.me; base-uri 'self'; frame-ancestors 'self'");
 }
 
 /* ---------- output helpers ---------- */
@@ -168,6 +171,11 @@ function page_meta(string $id, array $over = []): array
 {
     global $SEO;
     $m = array_merge(['robots' => 'index, follow, max-image-preview:large', 'image' => '/assets/images/og-led-tv-repair-service.jpg', 'type' => 'website'], $SEO[$id] ?? [], $over);
+    global $PAGES;
+    if (!isset($over['title']) && isset($PAGES[$m['path'] ?? ''])) {
+        $m['title'] = $PAGES[$m['path']]['title'];
+        $m['description'] = $PAGES[$m['path']]['description'];
+    }
     $m['canonical'] = $over['canonical'] ?? site_url($m['path'] ?? '/');
     if (!isset($over['canonical']) && ($m['path'] ?? '/') === '/') $m['canonical'] = rtrim(site_url('/'), '/') . '/';
     return $m;
@@ -281,9 +289,33 @@ function csrf_valid(?string $token): bool
 
 /* ---------- rendering ---------- */
 
+/** Approved copy for a page path from config/pages.php. */
+function page_copy(string $path): array
+{
+    global $PAGES;
+    return $PAGES[$path];
+}
+
+/** Href for a page's CTA label from its link map (default /contact). */
+function cta_href(array $copy): string
+{
+    foreach ($copy['links'] as [$anchor, $href]) {
+        if ($anchor === $copy['cta']) return $href;
+    }
+    return '/contact';
+}
+
+/** partial() captured as a string (e.g. for a sticky sidebar). */
+function render_partial(string $name, array $vars = []): string
+{
+    ob_start();
+    partial($name, $vars);
+    return (string) ob_get_clean();
+}
+
 function partial(string $name, array $vars = []): void
 {
-    global $B, $SERVICES, $AREAS, $IMAGES;
+    global $B, $SERVICES, $AREAS, $IMAGES, $PAGES;
     extract($vars, EXTR_SKIP);
     include INC . '/partials/' . $name . '.php';
 }
@@ -291,7 +323,7 @@ function partial(string $name, array $vars = []): void
 function not_found(): never
 {
     // 404.php and the shared header/footer expect the config globals in scope.
-    global $B, $SERVICES, $AREAS, $IMAGES, $SEO;
+    global $B, $SERVICES, $AREAS, $IMAGES, $SEO, $PAGES;
     http_response_code(404);
     include ROOT . '/404.php';
     exit;

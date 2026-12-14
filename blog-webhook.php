@@ -2,7 +2,7 @@
 /*
  * POST /blog-webhook: called by the blog panel when a post is published, updated or deleted.
  * Verifies the HMAC signature, then clears the local blog cache so changes show immediately.
- * Set the panel's webhook URL for this website to: https://ledtvrepairservice.in/blog-webhook
+ * Set the panel's webhook URL for this website to: https://www.ledtvrepairservice.in/blog-webhook
  */
 require_once __DIR__ . '/includes/bootstrap.php';
 require_once INC . '/blog/client.php';

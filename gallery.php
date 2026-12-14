@@ -1,9 +1,10 @@
 <?php
 require_once __DIR__ . '/includes/bootstrap.php';
 
+$copy = page_copy('/gallery');
 $meta = page_meta('gallery');
 $nav = 'gallery';
-$crumbs = [['Home', '/'], ['Our work', null]];
+$crumbs = [['Home', '/'], ['Gallery', null]];
 
 $groups = [
     'In the workshop' => [
@@ -27,14 +28,15 @@ $schema = [
             '@type' => 'ImageObject', 'contentUrl' => site_url(img_url($k)), 'caption' => $IMAGES[$k]['alt'],
         ], array_merge(...array_map(fn($g) => array_column($g, 0), array_values($groups))))),
     ],
+    faq_schema($copy['faqs']),
 ];
 
 include INC . '/header.php';
 partial('page-hero', [
     'crumbs' => $crumbs,
     'eyebrow' => 'Gallery',
-    'title' => 'Our <span class="hl">repair work</span>',
-    'intro' => 'Photos from our workshop and repair bench. Select any photo to view it larger.',
+    'title' => e($copy['h1']),
+    'intro' => $copy['intro'],
     'actions' => false,
 ]);
 ?>
@@ -44,7 +46,7 @@ partial('page-hero', [
     <?php foreach ($groups as $title => $tiles): ?>
     <div>
       <div class="mb-6 flex items-baseline justify-between border-b border-ink-100 pb-4">
-        <h2 class="font-display text-2xl font-bold"><?= e($title) ?></h2>
+        <h3 class="font-display text-2xl font-bold"><?= e($title) ?></h3>
         <span class="rounded-full bg-paper px-3 py-1 font-display text-xs font-semibold text-ink-500"><?= count($tiles) ?> photos</span>
       </div>
       <div class="grid auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[200px] md:grid-cols-4 md:gap-4" data-stagger>
@@ -60,5 +62,8 @@ partial('page-hero', [
   </div>
 </section>
 
-<?php partial('cta', ['heading' => 'Want your TV <span class="text-sun">on our bench?</span>']); ?>
-<?php include INC . '/footer.php'; ?>
+<?php
+partial('page-body', ['copy' => $copy, 'bg' => 'bg-paper']);
+partial('related-links', ['copy' => $copy, 'title' => 'Explore More']);
+partial('cta', ['label' => $copy['cta'], 'href' => cta_href($copy)]);
+include INC . '/footer.php';

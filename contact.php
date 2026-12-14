@@ -6,6 +6,8 @@ require_once INC . '/enquiry.php';
 // (no server, email account or database needed). Prefill from ?brand=&problem=&area= is done in main.js.
 $old = ['name' => '', 'phone' => '', 'brand' => '', 'problem' => '', 'message' => ''];
 
+$copy = page_copy('/contact');
+$sec = array_column($copy['sections'], 1, 0); // H2 => paragraph
 $meta = page_meta('contact');
 $nav = 'contact';
 $crumbs = [['Home', '/'], ['Contact', null]];
@@ -13,6 +15,7 @@ $schema = [
     business_schema(),
     breadcrumb_schema($crumbs),
     ['@type' => 'ContactPage', 'url' => site_url('/contact'), 'name' => $meta['title'], 'about' => ['@id' => site_url('/#business')]],
+    faq_schema($copy['faqs']),
 ];
 
 $fieldErr = fn(string $f): string => '<p class="field-error" id="err-' . e($f) . '" data-error-for="' . e($f) . '" hidden></p>';
@@ -22,8 +25,8 @@ include INC . '/header.php';
 partial('page-hero', [
     'crumbs' => $crumbs,
     'eyebrow' => 'Contact us',
-    'title' => 'Book a <span class="hl">TV repair</span>',
-    'intro' => 'Call or WhatsApp for the quickest response, or send the form below with your TV brand and problem and we will get back to you.',
+    'title' => e($copy['h1']),
+    'intro' => $copy['intro'],
     'actions' => false,
 ]);
 ?>
@@ -32,14 +35,18 @@ partial('page-hero', [
   <div class="wrap grid gap-10 lg:grid-cols-[380px_1fr] lg:gap-14">
     <!-- contact details -->
     <div class="space-y-4">
+      <h2 class="h-md">Call or WhatsApp</h2>
+      <p class="leading-relaxed text-ink-600"><?= e($sec['Call or WhatsApp']) ?></p>
       <a href="<?= e(tel_link()) ?>" class="group flex items-center gap-4 rounded-xl bg-ink-900 p-6 text-white shadow-lift transition hover:bg-ink-800">
         <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-signal"><?= icon('phone', 'h-6 w-6') ?></span>
-        <span><span class="block label text-ink-400">Call us</span><span class="block font-display text-xl font-bold"><?= e($B['phone_display']) ?></span></span>
+        <span><span class="block label text-ink-400">Call Now</span><span class="block font-display text-xl font-bold"><?= e($B['phone_display']) ?></span></span>
       </a>
-      <a href="<?= e(wa_link()) ?>" target="_blank" rel="noopener" class="group flex items-center gap-4 rounded-xl bg-white p-6 shadow-card ring-1 ring-ink-100 transition hover:ring-[#1FAF5A]">
+      <a href="https://wa.me/<?= e($B['whatsapp']) ?>" target="_blank" rel="noopener" class="group flex items-center gap-4 rounded-xl bg-white p-6 shadow-card ring-1 ring-ink-100 transition hover:ring-[#1FAF5A]">
         <span class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#1FAF5A] text-white"><?= icon('whatsapp', 'h-6 w-6') ?></span>
-        <span><span class="block label text-ink-500">WhatsApp</span><span class="block font-semibold text-ink-950">Send photos or a video of the fault</span></span>
+        <span><span class="block label text-ink-500">WhatsApp Us</span><span class="block font-semibold text-ink-950">Send photos or a video of the fault</span></span>
       </a>
+      <h2 class="h-md !mt-10">Business Location and Opening Hours</h2>
+      <p class="leading-relaxed text-ink-600"><?= e($sec['Business Location and Opening Hours']) ?></p>
       <div class="rounded-xl bg-white p-6 shadow-card ring-1 ring-ink-100">
         <dl class="space-y-5 text-[0.9375rem]">
           <div class="flex gap-3"><?= icon('pin', 'mt-0.5 h-5 w-5 shrink-0 text-signal') ?><div><dt class="font-semibold text-ink-950">Shop address</dt><dd class="mt-0.5 text-ink-600"><?= e(full_address()) ?></dd><dd class="mt-2"><a href="<?= e($B['map_link']) ?>" target="_blank" rel="noopener" class="text-sm font-semibold text-signal-700 underline underline-offset-2">Get directions</a></dd></div></div>
@@ -59,8 +66,9 @@ partial('page-hero', [
       </div>
       <div data-form-box>
       <span class="chip">Repair enquiry</span>
-      <h2 class="h-md mt-4">Send a repair enquiry</h2>
-      <p class="mt-2 text-ink-600">Fields marked <span class="text-signal-700">*</span> are required.</p>
+      <h2 class="h-md mt-4">Book Your TV Service</h2>
+      <p class="mt-2 text-ink-600"><?= e($sec['Book Your TV Service']) ?></p>
+      <p class="mt-2 text-sm text-ink-500">Fields marked <span class="text-signal-700">*</span> are required.</p>
 
       <form action="https://wa.me/<?= e($B['whatsapp']) ?>" method="get" target="_blank" class="mt-8 grid gap-5 sm:grid-cols-2" novalidate data-validate data-wa-form data-wa="<?= e($B['whatsapp']) ?>">
         <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
@@ -95,6 +103,14 @@ partial('page-hero', [
           <?= $fieldErr('problem') ?>
         </div>
         <div class="sm:col-span-2">
+          <label for="area" class="field-label">Service area <span class="font-normal text-ink-500">(optional)</span></label>
+          <select id="area" name="area" class="field">
+            <option value="">Select your area</option>
+            <?php foreach ($AREAS as $ar): ?><option><?= e($ar['name']) ?></option><?php endforeach; ?>
+            <option>Other / not listed</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
           <label for="message" class="field-label">Message <span class="font-normal text-ink-500">(optional)</span></label>
           <textarea id="message" name="message" rows="5" maxlength="1000" class="field" placeholder="Your area, TV size or model, and anything else that helps" aria-describedby="err-message" <?= $inv('message') ?>><?= e($old['message']) ?></textarea>
           <?= $fieldErr('message') ?>
@@ -113,7 +129,7 @@ partial('page-hero', [
 <section class="bg-white py-16 lg:py-20" aria-labelledby="map-title">
   <div class="wrap">
     <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-      <div><span class="chip">Visit us</span><h2 id="map-title" class="h-md mt-4">Find our shop</h2></div>
+      <div><span class="chip">Visit us</span><p id="map-title" class="h-md mt-4">Find us on Google Maps</p></div>
       <p class="text-ink-600"><?= e(full_address()) ?></p>
     </div>
     <div class="overflow-hidden rounded-xl bg-ink-100 shadow-card">
@@ -123,4 +139,8 @@ partial('page-hero', [
 </section>
 <?php endif; ?>
 
-<?php include INC . '/footer.php'; ?>
+<?php
+partial('page-body', ['copy' => $copy, 'sections' => [['Areas Our Team Serves', $sec['Areas Our Team Serves']]], 'bg' => 'bg-paper']);
+partial('related-links', ['copy' => $copy, 'title' => 'Explore More']);
+partial('cta', ['label' => $copy['cta'], 'href' => cta_href($copy)]);
+include INC . '/footer.php';

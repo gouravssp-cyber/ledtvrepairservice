@@ -9,7 +9,7 @@ $updated = '10 December 2026';
 $warranty = claim('warranty');
 
 include INC . '/header.php';
-partial('page-hero', ['crumbs' => $crumbs, 'eyebrow' => 'Legal', 'title' => 'Terms and conditions', 'intro' => 'Last updated: ' . $updated, 'actions' => false]);
+partial('page-hero', ['crumbs' => $crumbs, 'eyebrow' => 'Legal', 'title' => 'Terms &amp; Conditions', 'intro' => page_copy('/terms')['intro'] . ' Last updated: ' . $updated . '.', 'actions' => false]);
 ?>
 <section class="bg-white py-16 lg:py-20">
   <div class="wrap">
